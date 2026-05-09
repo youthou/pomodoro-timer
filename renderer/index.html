@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+  <!-- 窗口拖拽区 + 关闭按钮 -->
+  <div class="drag-bar">
+    <button class="close-btn" id="btnClose" title="关闭窗口"></button>
+  </div>
+
+  <!-- 三阶段分段切换 -->
+  <div class="segmented-control" id="segmentControl">
+    <button class="segment active" data-phase="work">专注</button>
+    <button class="segment" data-phase="shortBreak">短休</button>
+    <button class="segment" data-phase="longBreak">长休</button>
+  </div>
+
+  <!-- 环形计时器 -->
+  <div class="timer-container">
+    <svg class="progress-ring" viewBox="0 0 200 200">
+      <circle class="progress-bg" cx="100" cy="100" r="84" />
+      <circle class="progress-bar" cx="100" cy="100" r="84" id="progressCircle" />
+    </svg>
+    <div class="timer-center">
+      <span class="phase-label" id="phaseLabel">专注</span>
+      <span class="time-text" id="timeText">25:00</span>
+    </div>
+  </div>
+
+  <!-- 控制按钮 -->
+  <div class="controls">
+    <button class="btn btn-start" id="btnStart">开始</button>
+    <button class="btn btn-pause" id="btnPause" disabled>暂停</button>
+    <button class="btn btn-reset" id="btnReset">重置</button>
+  </div>
+
+  <!-- 底部选项 -->
+  <div class="bottom-row">
+    <label class="toggle-row" title="窗口始终置顶">
+      <span class="toggle-label">置顶</span>
+      <input type="checkbox" id="chkAlwaysOnTop">
+      <span class="toggle-switch"></span>
+    </label>
+    <button class="icon-btn" id="btnTheme" title="切换深色/浅色模式">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
